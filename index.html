@@ -55,6 +55,7 @@
     details:last-child { border-bottom:0; }
     details p { margin:9px 0 0; }
     summary { cursor:pointer; font-weight:750; }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#344028; border-radius:14px; }
     footer { padding-block:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 25px; color:var(--sub); }
     @media(max-width:800px) { .hero,.split { grid-template-columns:1fr; gap:25px; } .radar { min-height:270px; } .radar-disc { max-width:205px; } .pipeline { grid-template-columns:repeat(2,1fr); } }
     @media(max-width:520px) { .wrap { width:calc(100% - 32px); } nav { align-items:flex-start; flex-direction:column; gap:6px; } .grid { grid-template-columns:1fr; } .stats div { padding:12px 7px; font-size:.83rem; } .stats strong { font-size:clamp(1.18rem,5vw,1.7rem); } article,.panel { padding:18px; } }
@@ -66,7 +67,7 @@
     <nav class="wrap" aria-label="주 메뉴">
       <a class="brand" href="#top">의정 이슈 레이더</a>
       <div class="navlinks">
-        <a href="#overview">프로젝트</a><a href="#features">핵심 기능</a><a href="#architecture">시스템 흐름</a><a href="#performance">평가 결과</a><a href="#demo">이용 흐름</a>
+        <a href="#overview">프로젝트</a><a href="#features">핵심 기능</a><a href="#architecture">시스템 흐름</a><a href="#performance">평가 결과</a><a href="#demo">이용 흐름</a><a href="#video">시연 영상</a>
       </div>
     </nav>
   </header>
@@ -127,6 +128,14 @@
         <details><summary>지역별 논의 순서 확인</summary><p>지도와 타임라인에서 자료 범위 내 최초 관측과 의회별 후속 논의 시점을 살펴봅니다. 시점 순서만으로 지역 간 인과관계를 판단할 수는 없습니다.</p></details>
         <details><summary>근거 회의록 확인</summary><p>원문 탐색에서 의회명, 회의 날짜, 발언 내용을 확인해 분석 근거를 검토합니다.</p></details>
       </div>
+    </section>
+    <section id="video">
+      <h2>시연 영상</h2>
+      <p>대표 이슈 선택부터 정책어 검색, 지역별 논의 흐름, 근거 확인까지 1분으로 정리했습니다. 화면과 발언은 공개용 합성 예시입니다.</p>
+      <video controls playsinline preload="metadata" aria-label="의정 이슈 레이더 1분 시연 영상">
+        <source src="./council-issue-radar-demo.mp4" type="video/mp4">
+        <a href="./council-issue-radar-demo.mp4">시연 영상 파일 열기</a>
+      </video>
     </section>
   </main>
   <footer class="wrap"><span>의정 이슈 레이더 · 팀 그 정책, 국민도 알고싶다</span><a href="https://github.com/juju9590/council-issue-radar">GitHub 저장소 보기</a></footer>
