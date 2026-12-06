@@ -6,38 +6,36 @@
   <meta name="description" content="DATA·AI 분석 경진대회 참가작. 광역 지방의회 회의록 기반 정책 이슈 검색 및 분석 프로젝트.">
   <title>의정 이슈 레이더 | 프로젝트 포트폴리오</title>
   <style>
-    :root { color-scheme:light; --bg:#f8f4e9; --panel:#fdfaf3; --line:#ded6c3; --text:#292f24; --sub:#5e6253; --mint:#53603d; --coral:#af343b; }
+    :root { color-scheme:light; --bg:#eef2f8; --panel:#fff; --line:#d4dfea; --text:#111f35; --sub:#45576d; --blue:#075e91; --purple:#6840a8; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; font-size:16px; line-height:1.7; overflow-wrap:break-word; }
     a { color:inherit; text-decoration:none; }
-    a:focus-visible, summary:focus-visible { outline:3px solid #b83c43; outline-offset:5px; }
-    a:hover { color:var(--mint); }
+    a:focus-visible, summary:focus-visible { outline:3px solid var(--purple); outline-offset:5px; }
+    a:hover { color:var(--blue); }
     .wrap { width:min(1150px, calc(100% - 48px)); margin-inline:auto; }
-    header { border-bottom:1px solid var(--line); }
+    header { border-bottom:1px solid var(--line); background:#fff; }
     nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:12px; }
     .brand { font-weight:800; }
     .navlinks { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:.92rem; color:var(--sub); }
-    .hero { display:grid; grid-template-columns:1.06fr .94fr; align-items:center; gap:44px; margin-top:24px; padding:clamp(24px,5vw,64px); border-radius:26px; background:linear-gradient(115deg,#3f4930 16%,#565c3d 68%,#795c49); color:#fffaf0; }
-    .kicker { display:inline-block; padding:4px 11px; border-radius:99px; background:#ffded2; color:#823137; font-weight:740; font-size:.88rem; }
+    .hero { display:grid; grid-template-columns:.87fr 1.13fr; align-items:center; gap:34px; margin-top:24px; padding:clamp(24px,4vw,49px); border:1px solid var(--line); border-radius:26px; background:linear-gradient(125deg,#fff 28%,#e5f3ff 70%,#eee8ff); }
+    .kicker { display:inline-block; padding:4px 11px; border-radius:99px; background:#e3f2fc; color:#075581; font-weight:740; font-size:.88rem; }
     h1,h2,h3,p { margin-top:0; }
     h1 { margin-bottom:23px; font-size:clamp(3rem,7vw,6.35rem); letter-spacing:-.08em; line-height:1.03; }
-    h1 span { color:#ffb49d; }
+    h1 span { color:var(--blue); }
     h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.048em; line-height:1.18; margin-bottom:20px; }
     h3 { letter-spacing:-.025em; margin-bottom:9px; }
     p { color:var(--sub); }
-    .hero p:not(.kicker) { max-width:42ch; font-size:1.13rem; color:#f4eddf; }
-    .button { display:inline-block; background:var(--coral); color:#fffaf0; border-radius:8px; padding:10px 19px; font-weight:800; }
-    .button:hover { background:#872830; color:#fffaf0; }
-    .radar { min-height:350px; margin:0; display:grid; place-items:center; position:relative; border:1px solid #f7e9d34d; border-radius:24px; overflow:hidden; background:#344028; }
-    .radar::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent 0 35px,#f5dfb41a 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,#f5dfb41a 35px 36px); }
-    .radar-disc { position:relative; width:min(66%,285px); aspect-ratio:1; border:1px solid #f5dfb49c; border-radius:50%; background:repeating-radial-gradient(circle closest-side,transparent 0 24%,#f5dfb455 24.2% 25%,transparent 25.2% 49.3%),conic-gradient(from 12deg,#f3ba917d,transparent 28%); }
-    .radar-disc i { position:absolute; width:10px; height:10px; border-radius:50%; background:#ffac91; box-shadow:0 0 18px #ffac91; }
-    figcaption { position:absolute; bottom:14px; left:18px; color:#f3ead8; font-size:.9rem; }
+    .hero p:not(.kicker) { max-width:42ch; font-size:1.13rem; }
+    .button { display:inline-block; background:var(--blue); color:#fff; border-radius:8px; padding:10px 19px; font-weight:800; }
+    .button:hover { background:#07486c; color:#fff; }
+    .radar { margin:0; border:1px solid var(--line); border-radius:17px; overflow:hidden; background:var(--panel); box-shadow:0 14px 35px #1232521e; }
+    .radar img { display:block; width:100%; height:auto; }
+    figcaption { padding:10px 14px; color:var(--sub); font-size:.9rem; }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
     .stats div { padding:22px 20px; }
     .stats div + div { border-left:1px solid var(--line); }
-    .stats strong { display:block; font-size:clamp(1.45rem,4vw,2.5rem); color:var(--mint); font-variant-numeric:tabular-nums; }
+    .stats strong { display:block; font-size:clamp(1.45rem,4vw,2.5rem); color:var(--blue); font-variant-numeric:tabular-nums; }
     .stats span, .note { color:var(--sub); }
     section { padding-block:clamp(48px,7vw,86px); border-bottom:1px solid var(--line); scroll-margin-top:15px; }
     .split { display:grid; grid-template-columns: 1fr 1.12fr; gap:36px; }
@@ -45,7 +43,7 @@
     article,.panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
     article p:last-child,.panel p:last-child { margin-bottom:0; }
     .pipeline { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .pipeline li { border-top:2px solid var(--coral); background:var(--panel); padding:16px; }
+    .pipeline li { border-top:2px solid var(--purple); background:var(--panel); padding:16px; }
     .pipeline span { display:block; color:var(--sub); margin-top:5px; }
     table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
     caption { text-align:left; margin-bottom:9px; font-weight:750; }
@@ -55,9 +53,9 @@
     details:last-child { border-bottom:0; }
     details p { margin:9px 0 0; }
     summary { cursor:pointer; font-weight:750; }
-    video { display:block; width:100%; aspect-ratio:16/9; background:#344028; border-radius:14px; }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#10213a; border-radius:14px; }
     footer { padding-block:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 25px; color:var(--sub); }
-    @media(max-width:800px) { .hero,.split { grid-template-columns:1fr; gap:25px; } .radar { min-height:270px; } .radar-disc { max-width:205px; } .pipeline { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:800px) { .hero,.split { grid-template-columns:1fr; gap:25px; } .pipeline { grid-template-columns:repeat(2,1fr); } }
     @media(max-width:520px) { .wrap { width:calc(100% - 32px); } nav { align-items:flex-start; flex-direction:column; gap:6px; } .grid { grid-template-columns:1fr; } .stats div { padding:12px 7px; font-size:.83rem; } .stats strong { font-size:clamp(1.18rem,5vw,1.7rem); } article,.panel { padding:18px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
@@ -77,11 +75,11 @@
         <p class="kicker">DATA·AI 분석 경진대회 참가작</p>
         <h1>의정 이슈<br><span>레이더</span></h1>
         <p>광역 지방의회 회의록에서 정책 논의가 언제, 어디에서 관측됐는지 추적하고 검색 결과를 원문 근거와 함께 보여줍니다.</p>
-        <a class="button" href="#demo">이용 흐름 보기</a>
+        <a class="button" href="#video">공식 화면 시연 보기</a>
       </div>
       <figure class="radar">
-        <div class="radar-disc" aria-hidden="true"><i style="left:64%;top:23%"></i><i style="left:57%;top:47%"></i><i style="left:34%;top:61%"></i><i style="left:44%;top:37%"></i><i style="left:73%;top:65%"></i></div>
-        <figcaption>지역별 정책 논의 관측을 표현한 개념 이미지</figcaption>
+        <img src="./official-dashboard.jpg" alt="공식 대시보드의 고정 분석 키워드 10개 목록">
+        <figcaption>공식 제출 대시보드 · 대표 이슈 10개</figcaption>
       </figure>
     </div>
     <div class="stats" aria-label="프로젝트 주요 수치">
@@ -90,8 +88,8 @@
       <div><strong>0.8814</strong><span>논의 지속 여부 예측 F1</span></div>
     </div>
     <section id="overview" class="split">
-      <div><h2>프로젝트 개요</h2><p>여러 의회의 회의록을 직접 대조하면 같은 정책이 언제 처음 등장했고 다른 지역에서 어떻게 논의됐는지 찾기 어렵습니다. 2024~2025년 회의록을 검색할 수 있게 정리하고, 의회별 논의 순서와 근거 발언을 한 화면에서 확인하도록 설계했습니다.</p></div>
-      <article><h3>경진대회 참여와 팀장 역할</h3><p>팀 그 정책, 국민도 알고싶다의 팀장으로 DATA·AI 분석 경진대회에 참가했습니다. 프로젝트 목표와 작업 범위를 조율하고, 전처리·검색·예측·시각화 결과가 하나의 서비스로 이어지도록 전체 진행을 관리했습니다. 제출 자료에는 기술 선택의 근거와 평가 결과, 시연 흐름을 정리했습니다.</p></article>
+      <div><h2>프로젝트 개요</h2><p>방대한 지방의회 회의록을 직접 대조하면 정책 이슈가 언제 처음 논의됐고 다른 지역에서 어떤 순서로 등장했는지 파악하기 어렵습니다.</p><p>2024~2025년 회의록을 검색 가능한 형태로 정리하고, 최초 관측일·의회별 논의 흐름·근거 회의록을 한 화면에서 확인하도록 설계했습니다.</p></div>
+      <article><h3>경진대회 참여와 팀장 역할</h3><p><strong>팀 ‘그 정책, 국민도 알고싶다’</strong>의 팀장으로 DATA·AI 분석 경진대회에 참가했습니다.</p><ul><li>프로젝트 목표와 작업 범위 조율</li><li>전처리·검색·예측·시각화 결과를 하나의 서비스로 통합하는 과정 관리</li><li>기술 선택 근거, 평가 결과, 시연 흐름 정리</li></ul></article>
     </section>
     <section id="features">
       <h2>핵심 기능</h2>
@@ -104,14 +102,19 @@
     <section id="architecture">
       <h2>시스템 흐름</h2>
       <ol class="pipeline">
-        <li><strong>전처리·청킹</strong><span>JSON·HTML을 정제하고 발언에 회의 정보와 원문 위치를 연결</span></li>
+        <li><strong>전처리·청킹</strong><span>34개 파일에서 2,057,214행을 정제하고 발언과 원문 위치를 연결</span></li>
         <li><strong>색인·검색</strong><span>한국어 Arctic 임베딩 · pgvector · BM25 · RRF</span></li>
         <li><strong>재정렬·군집화</strong><span>BGE 재정렬 · 코사인 유사도 · Union-Find</span></li>
         <li><strong>예측·시각화</strong><span>로컬 Ollama · Streamlit · PyDeck</span></li>
       </ol>
+      <div class="grid">
+        <article><h3>작게 검색하고 문맥 복원</h3><p>같은 회의·안건의 발언 순서를 보존하면서 자식 청크로 검색하고 부모 청크로 앞뒤 문맥을 확인합니다.</p></article>
+        <article><h3>한국어 임베딩 비교</h3><p>동일한 60,000개 청크와 대표 질의 12개로 비교했습니다. 자체 평가 NDCG@10은 Arctic 한국어 0.8969, KURE-v1 0.8657이었습니다.</p></article>
+        <article><h3>정량 예측과 로컬 설명</h3><p>최근 활동률과 포아송 회귀로 다음 달 논의를 예측하고, 로컬 Qwen3 8B가 회의록 근거를 연결해 전망을 설명합니다.</p></article>
+      </div>
     </section>
     <section id="performance" class="split">
-      <div><h2>평가 결과</h2><p>같은 벡터와 HNSW를 사용해 지역·연도 필터 검색 지연시간을 비교했습니다. 예측 평가는 과거 월까지의 데이터로 이후 월을 예측하는 시간순 검증을 적용했습니다.</p><p class="note">수치 출처는 경진대회 발표 자료입니다. 검색 시간은 해당 벤치마크 조건에서의 중앙값입니다.</p></div>
+      <div><h2>평가 결과</h2><p>같은 벡터와 HNSW를 사용해 지역·연도 필터 검색 지연시간을 비교했습니다. 예측은 과거 월로 학습해 이후 월을 검증하는 시간순 평가를 적용했습니다.</p><p class="note">표의 수치는 경진대회 발표 자료 기준입니다. 아래 공식 대시보드 시연에서 보이는 ‘다음 달 기준선’은 화면에 안내된 최근 3개월 평균입니다.</p></div>
       <div class="panel">
         <table><caption>팀 평가 지표</caption><thead><tr><th scope="col">항목</th><th scope="col">측정값</th></tr></thead><tbody>
           <tr><th scope="row">지역·연도 필터 p50 · ChromaDB</th><td>586.29 ms</td></tr>
@@ -122,7 +125,7 @@
       </div>
     </section>
     <section id="demo" class="split">
-      <div><h2>이용 흐름</h2><p><strong>실업</strong>을 검색한 로컬 검증에서 9개 의회의 근거 159건을 바탕으로 이슈 레이더가 생성됐습니다. 아래에서 검색 결과를 어떻게 읽는지 살펴볼 수 있습니다.</p><p class="note">공개 페이지는 포트폴리오입니다. 실제 검색과 원문 조회는 로컬 앱에서 동작합니다.</p></div>
+      <div><h2>이용 흐름</h2><p>공식 대시보드에서는 대표 키워드 10개를 선택하거나, 정책어를 직접 입력해 분석할 수 있습니다.</p><p class="note">공개 페이지는 포트폴리오입니다. 실제 검색과 원문 조회는 로컬 앱에서 동작합니다.</p></div>
       <div class="panel">
         <details open><summary>정책어 입력</summary><p>이슈 레이더에 ‘실업’을 입력하면 관련 회의록 발언을 검색하고, 내용이 비슷한 발언을 묶습니다.</p></details>
         <details><summary>지역별 논의 순서 확인</summary><p>지도와 타임라인에서 자료 범위 내 최초 관측과 의회별 후속 논의 시점을 살펴봅니다. 시점 순서만으로 지역 간 인과관계를 판단할 수는 없습니다.</p></details>
@@ -131,10 +134,10 @@
     </section>
     <section id="video">
       <h2>시연 영상</h2>
-      <p>실제 Streamlit 앱 화면을 캡처해 대표 이슈 선택, 레이더, 지역별 타임라인과 근거 확인을 1분에 담았습니다. 화면에 표시된 의회별 분석 결과와 발언은 공개용 샘플입니다.</p>
+      <p>공식 제출용 FastAPI 대시보드에서 대표 이슈 10개, 지역별 레이더와 월별 집계 화면을 캡처해 1분에 담았습니다.</p>
       <video controls playsinline preload="metadata" aria-label="의정 이슈 레이더 1분 시연 영상">
-        <source src="./council-issue-radar-demo.mp4?v=2" type="video/mp4">
-        <a href="./council-issue-radar-demo.mp4?v=2">시연 영상 파일 열기</a>
+        <source src="./council-issue-radar-demo.mp4?v=3" type="video/mp4">
+        <a href="./council-issue-radar-demo.mp4?v=3">시연 영상 파일 열기</a>
       </video>
     </section>
   </main>
