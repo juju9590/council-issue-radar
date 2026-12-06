@@ -47,6 +47,8 @@
     .pipeline span { display:block; color:var(--sub); margin-top:5px; }
     table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
     caption { text-align:left; margin-bottom:9px; font-weight:750; }
+    #references article { margin-bottom:16px; }
+    #references a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
     td,th { text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); }
     th[scope=row] { font-weight:500; }
     details { border-bottom:1px solid var(--line); padding:12px 0; }
@@ -137,28 +139,37 @@
       <div class="split">
         <article>
           <h3>대회 및 분석 데이터</h3>
-          <p>국회도서관이 2026 DATA·AI 분석 경진대회에 제공한 2024~2025년 광역 지방의회 회의록을 분석했습니다. 대회 제공 원문은 재배포하지 않습니다.</p>
+          <p><strong>국회도서관, 2026 DATA·AI 분석 경진대회.</strong> 참가 과제는 ‘광역 지방의회 회의록 기반 지방정책 이슈 트랜드 분석 및 흐름 예측’입니다. 대회가 제공한 2024~2025년 광역 지방의회 회의록을 주 분석 데이터로 사용했습니다.</p>
           <p><a href="https://aida.kisti.re.kr/competition/problem/PROB_000000000004600/detail/leaderboard.do">대회 공식 페이지</a> · <a href="https://clik.nanet.go.kr/potal/guide/resourceCenter.do">국회도서관 지방의정포털</a></p>
-          <h3>공공데이터 API</h3>
+          <h3>정책·통계 참고 자료</h3>
           <ul>
-            <li>법령·자치법규 — <a href="https://www.data.go.kr/data/15000115/openapi.do">법제처 국가법령정보 공유서비스</a></li>
-            <li>국회 의안 — <a href="https://www.data.go.kr/data/15125891/openapi.do">국회사무처 열린국회정보</a></li>
-            <li>정책 통계 — <a href="https://kosis.kr/serviceInfo/openAPIGuide.do">KOSIS 국가통계포털</a></li>
+            <li><a href="https://www.data.go.kr/data/15000115/openapi.do">법제처 국가법령정보 공유서비스</a>에서 관련 법령과 자치법규를 확인했습니다.</li>
+            <li><a href="https://www.data.go.kr/data/15125891/openapi.do">국회사무처 열린국회정보</a>에서 관련 의안과 국회 의정활동 정보를 확인했습니다.</li>
+            <li><a href="https://kosis.kr/serviceInfo/openAPIGuide.do">KOSIS 국가통계포털</a>에서 정책 관련 통계 지표를 참고했습니다.</li>
           </ul>
         </article>
         <article>
-          <h3>모델 및 검색 기술</h3>
-          <ul>
-            <li>한국어 임베딩 및 비교 실험 — <a href="https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko">Arctic 한국어</a> · <a href="https://huggingface.co/nlpai-lab/KURE-v1">KURE-v1</a></li>
-            <li>후보 재정렬과 로컬 설명 — <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE Reranker</a> · <a href="https://github.com/QwenLM/Qwen3">Qwen3 8B</a></li>
-            <li>벡터 DB — <a href="https://github.com/pgvector/pgvector">PostgreSQL·pgvector</a></li>
-            <li>검색 방법론 — <a href="https://doi.org/10.1561/1500000019">BM25 (Robertson &amp; Zaragoza, 2009)</a> · <a href="https://doi.org/10.1145/1571941.1572114">RRF (Cormack et al., 2009)</a></li>
-          </ul>
-          <h3>지도 및 평가</h3>
-          <p>시연 지도 — <a href="https://openfreemap.org/#attribution">OpenFreeMap</a> · <a href="https://openmaptiles.org/docs/terminology/attribution/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
-          <p>성능 지표는 팀 ‘그 정책, 국민도 알고싶다’의 경진대회 발표 자료에 수록된 자체 평가 결과입니다.</p>
+          <h3>시연 화면과 성능표 출처</h3>
+          <p><strong>지도</strong>는 공식 대시보드에 표시된 출처를 따릅니다. <a href="https://openfreemap.org/#attribution">OpenFreeMap</a> · <a href="https://openmaptiles.org/docs/terminology/attribution/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+          <p><strong>성능 수치</strong>는 팀 ‘그 정책, 국민도 알고싶다’의 최종 발표 자료에 기록된 자체 평가 결과입니다. 지역·연도 필터 검색 p50은 ChromaDB 586.29 ms, pgvector 3.97 ms였습니다. 예측 지표는 논의 여부 F1 0.8814, 언급량 MAE 7.12건이었습니다.</p>
+          <p>팀 자료는 최종 발표 PDF와 제출 패키지 README입니다. <a href="https://github.com/juju9590/council-issue-radar#readme">공개 프로젝트 README</a></p>
         </article>
       </div>
+      <article>
+        <h3>모델 및 검색 기술</h3>
+        <table aria-label="모델 및 검색 기술 출처">
+          <thead><tr><th scope="col">참고 자료</th><th scope="col">프로젝트에서의 역할</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko">Snowflake Arctic 한국어 임베딩</a></th><td>회의록과 검색어를 벡터로 변환</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/nlpai-lab/KURE-v1">KURE-v1</a></th><td>한국어 임베딩 비교 실험</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BAAI BGE Reranker v2 M3</a></th><td>발표 자료의 검색 파이프라인에서 후보 발언 재정렬</td></tr>
+            <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3">Qwen3 8B</a></th><td>Ollama에서 구동해 회의록 근거와 분석 결과 설명</td></tr>
+            <tr><th scope="row"><a href="https://github.com/pgvector/pgvector">PostgreSQL용 pgvector</a></th><td>회의록 벡터 저장과 HNSW 유사도 검색</td></tr>
+            <tr><th scope="row"><a href="https://doi.org/10.1561/1500000019">Robertson &amp; Zaragoza (2009), BM25 and Beyond</a></th><td>발표 자료에 나온 BM25 키워드 검색의 방법론 출처</td></tr>
+            <tr><th scope="row"><a href="https://doi.org/10.1145/1571941.1572114">Cormack, Clarke &amp; Büttcher (2009), Reciprocal Rank Fusion</a></th><td>벡터 검색과 텍스트 검색의 순위를 결합하는 RRF의 원 논문</td></tr>
+          </tbody>
+        </table>
+      </article>
     </section>
     <section id="video">
       <h2>시연 영상</h2>
