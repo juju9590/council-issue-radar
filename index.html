@@ -6,35 +6,35 @@
   <meta name="description" content="DATA·AI 분석 경진대회 참가작. 광역 지방의회 회의록 기반 정책 이슈 검색 및 분석 프로젝트.">
   <title>의정 이슈 레이더 | 프로젝트 포트폴리오</title>
   <style>
-    :root { color-scheme: dark; --bg:#101a25; --panel:#172635; --line:#344650; --text:#f7f5ef; --sub:#bbc8cd; --mint:#a7ead2; --coral:#ff9e82; }
+    :root { color-scheme:light; --bg:#f8f4e9; --panel:#fdfaf3; --line:#ded6c3; --text:#292f24; --sub:#5e6253; --mint:#53603d; --coral:#af343b; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; font-size:16px; line-height:1.7; overflow-wrap:break-word; }
     a { color:inherit; text-decoration:none; }
-    a:focus-visible, summary:focus-visible { outline:3px solid var(--coral); outline-offset:5px; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #b83c43; outline-offset:5px; }
     a:hover { color:var(--mint); }
     .wrap { width:min(1150px, calc(100% - 48px)); margin-inline:auto; }
     header { border-bottom:1px solid var(--line); }
     nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:12px; }
     .brand { font-weight:800; }
     .navlinks { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:.92rem; color:var(--sub); }
-    .hero { display:grid; grid-template-columns:1.06fr .94fr; align-items:center; gap:60px; padding-block:clamp(54px,9vw,128px); }
-    .kicker { color:var(--mint); font-weight:740; }
+    .hero { display:grid; grid-template-columns:1.06fr .94fr; align-items:center; gap:44px; margin-top:24px; padding:clamp(24px,5vw,64px); border-radius:26px; background:linear-gradient(115deg,#3f4930 16%,#565c3d 68%,#795c49); color:#fffaf0; }
+    .kicker { display:inline-block; padding:4px 11px; border-radius:99px; background:#ffded2; color:#823137; font-weight:740; font-size:.88rem; }
     h1,h2,h3,p { margin-top:0; }
     h1 { margin-bottom:23px; font-size:clamp(3rem,7vw,6.35rem); letter-spacing:-.08em; line-height:1.03; }
-    h1 span { color:var(--coral); }
+    h1 span { color:#ffb49d; }
     h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.048em; line-height:1.18; margin-bottom:20px; }
     h3 { letter-spacing:-.025em; margin-bottom:9px; }
     p { color:var(--sub); }
-    .hero p { max-width:42ch; font-size:1.13rem; }
-    .button { display:inline-block; background:var(--mint); color:#102826; border-radius:8px; padding:10px 19px; font-weight:800; }
-    .button:hover { background:#d5fff1; color:#102826; }
-    .radar { min-height:350px; margin:0; display:grid; place-items:center; position:relative; border:1px solid var(--line); border-radius:24px; overflow:hidden; background:#122c36; }
-    .radar::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent 0 35px,#a7ead211 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,#a7ead211 35px 36px); }
-    .radar-disc { position:relative; width:min(66%,285px); aspect-ratio:1; border:1px solid #a7ead288; border-radius:50%; background:repeating-radial-gradient(circle closest-side,transparent 0 24%,#a7ead255 24.2% 25%,transparent 25.2% 49.3%),conic-gradient(from 12deg, #a7ead26b,transparent 28%); }
-    .radar-disc i { position:absolute; width:10px; height:10px; border-radius:50%; background:var(--coral); box-shadow:0 0 18px var(--coral); }
-    figcaption { position:absolute; bottom:14px; left:18px; color:var(--sub); font-size:.9rem; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--line); }
+    .hero p:not(.kicker) { max-width:42ch; font-size:1.13rem; color:#f4eddf; }
+    .button { display:inline-block; background:var(--coral); color:#fffaf0; border-radius:8px; padding:10px 19px; font-weight:800; }
+    .button:hover { background:#872830; color:#fffaf0; }
+    .radar { min-height:350px; margin:0; display:grid; place-items:center; position:relative; border:1px solid #f7e9d34d; border-radius:24px; overflow:hidden; background:#344028; }
+    .radar::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent 0 35px,#f5dfb41a 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,#f5dfb41a 35px 36px); }
+    .radar-disc { position:relative; width:min(66%,285px); aspect-ratio:1; border:1px solid #f5dfb49c; border-radius:50%; background:repeating-radial-gradient(circle closest-side,transparent 0 24%,#f5dfb455 24.2% 25%,transparent 25.2% 49.3%),conic-gradient(from 12deg,#f3ba917d,transparent 28%); }
+    .radar-disc i { position:absolute; width:10px; height:10px; border-radius:50%; background:#ffac91; box-shadow:0 0 18px #ffac91; }
+    figcaption { position:absolute; bottom:14px; left:18px; color:#f3ead8; font-size:.9rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
     .stats div { padding:22px 20px; }
     .stats div + div { border-left:1px solid var(--line); }
     .stats strong { display:block; font-size:clamp(1.45rem,4vw,2.5rem); color:var(--mint); font-variant-numeric:tabular-nums; }
@@ -45,7 +45,7 @@
     article,.panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
     article p:last-child,.panel p:last-child { margin-bottom:0; }
     .pipeline { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .pipeline li { border-top:2px solid var(--mint); background:var(--panel); padding:16px; }
+    .pipeline li { border-top:2px solid var(--coral); background:var(--panel); padding:16px; }
     .pipeline span { display:block; color:var(--sub); margin-top:5px; }
     table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
     caption { text-align:left; margin-bottom:9px; font-weight:750; }
