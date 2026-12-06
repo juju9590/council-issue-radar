@@ -65,7 +65,7 @@
     <nav class="wrap" aria-label="주 메뉴">
       <a class="brand" href="#top">의정 이슈 레이더</a>
       <div class="navlinks">
-        <a href="#overview">프로젝트</a><a href="#features">핵심 기능</a><a href="#architecture">시스템 흐름</a><a href="#performance">평가 결과</a><a href="#demo">이용 흐름</a><a href="#video">시연 영상</a>
+        <a href="#overview">프로젝트</a><a href="#features">핵심 기능</a><a href="#architecture">시스템 흐름</a><a href="#performance">평가 결과</a><a href="#demo">이용 흐름</a><a href="#references">참고자료</a><a href="#video">시연 영상</a>
       </div>
     </nav>
   </header>
@@ -130,6 +130,34 @@
         <details open><summary>정책어 입력</summary><p>이슈 레이더에 ‘실업’을 입력하면 관련 회의록 발언을 검색하고, 내용이 비슷한 발언을 묶습니다.</p></details>
         <details><summary>지역별 논의 순서 확인</summary><p>지도와 타임라인에서 자료 범위 내 최초 관측과 의회별 후속 논의 시점을 살펴봅니다. 시점 순서만으로 지역 간 인과관계를 판단할 수는 없습니다.</p></details>
         <details><summary>근거 회의록 확인</summary><p>원문 탐색에서 의회명, 회의 날짜, 발언 내용을 확인해 분석 근거를 검토합니다.</p></details>
+      </div>
+    </section>
+    <section id="references">
+      <h2>참고자료 및 출처</h2>
+      <div class="split">
+        <article>
+          <h3>대회 및 분석 데이터</h3>
+          <p>국회도서관이 2026 DATA·AI 분석 경진대회에 제공한 2024~2025년 광역 지방의회 회의록을 분석했습니다. 대회 제공 원문은 재배포하지 않습니다.</p>
+          <p><a href="https://aida.kisti.re.kr/competition/problem/PROB_000000000004600/detail/leaderboard.do">대회 공식 페이지</a> · <a href="https://clik.nanet.go.kr/potal/guide/resourceCenter.do">국회도서관 지방의정포털</a></p>
+          <h3>공공데이터 API</h3>
+          <ul>
+            <li>법령·자치법규 — <a href="https://www.data.go.kr/data/15000115/openapi.do">법제처 국가법령정보 공유서비스</a></li>
+            <li>국회 의안 — <a href="https://www.data.go.kr/data/15125891/openapi.do">국회사무처 열린국회정보</a></li>
+            <li>정책 통계 — <a href="https://kosis.kr/serviceInfo/openAPIGuide.do">KOSIS 국가통계포털</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>모델 및 검색 기술</h3>
+          <ul>
+            <li>한국어 임베딩 및 비교 실험 — <a href="https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko">Arctic 한국어</a> · <a href="https://huggingface.co/nlpai-lab/KURE-v1">KURE-v1</a></li>
+            <li>후보 재정렬과 로컬 설명 — <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE Reranker</a> · <a href="https://github.com/QwenLM/Qwen3">Qwen3 8B</a></li>
+            <li>벡터 DB — <a href="https://github.com/pgvector/pgvector">PostgreSQL·pgvector</a></li>
+            <li>검색 방법론 — <a href="https://doi.org/10.1561/1500000019">BM25 (Robertson &amp; Zaragoza, 2009)</a> · <a href="https://doi.org/10.1145/1571941.1572114">RRF (Cormack et al., 2009)</a></li>
+          </ul>
+          <h3>지도 및 평가</h3>
+          <p>시연 지도 — <a href="https://openfreemap.org/#attribution">OpenFreeMap</a> · <a href="https://openmaptiles.org/docs/terminology/attribution/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+          <p>성능 지표는 팀 ‘그 정책, 국민도 알고싶다’의 경진대회 발표 자료에 수록된 자체 평가 결과입니다.</p>
+        </article>
       </div>
     </section>
     <section id="video">
